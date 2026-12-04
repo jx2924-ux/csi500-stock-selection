@@ -1,4 +1,4 @@
-# CSI500 Stock Selection Competition (Spring 2026)
+# CSI500 Stock Selection Model
 
 Build a machine-learning model that selects a portfolio of CSI500 stocks
 expected to outperform the index over the following week.
