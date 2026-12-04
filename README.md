@@ -1,10 +1,8 @@
 # CSI500 Stock Selection with Gradient-Boosted Ensembles
 
-**Jinglin Xiao · Machine Learning Course Project · Spring 2026**
-
 A stock-selection pipeline that combines LightGBM and XGBoost predictions through cross-sectional ranking. The project explores technical signals, recency-weighted training, and constrained portfolio construction for the CSI500 universe.
 
-Built on the [NYUSH-ML competition starter repository](https://github.com/NYUSH-ML/ml-competition-sp26). This repository preserves the coursework implementations; it is a research project, not a production trading system.
+Built on the [NYUSH-ML competition starter repository](https://github.com/NYUSH-ML/ml-competition-sp26).
 
 ## Approach
 
@@ -32,12 +30,9 @@ Built on the [NYUSH-ML competition starter repository](https://github.com/NYUSH-
 | Path | Purpose |
 | --- | --- |
 | `Model_building.py` | Main historical evaluation: walk-forward validation, held-out test, and XGBoost comparison |
-| `Jinglin_Model_submission1.py` | First portfolio-generation implementation |
-| `Jinglin_model_submission2.py` | Second portfolio-generation implementation |
-| `Jinglin_Model_modify.py` | Alternative experimental workflow that also generates a portfolio |
+| `Jinglin_model.py` | Portfolio-generation implementation |
 | `features.py` | Shared technical features and forward-return target |
 | `download_data.py` | Course utility for downloading data via AKShare |
-| `validate_submission.py` | Course utility for portfolio constraint checks |
 | `score_submission.py` | Course utility for realized returns over a specified window |
 | `docs/` | Methodology, provenance, original course instructions, and publishing notes |
 
@@ -84,11 +79,7 @@ The evaluation script applies an April 21, 2026 feature-date cutoff. It prints r
 Use a data snapshot containing the relevant prediction date. These commands select explicit historical dates rather than silently using the latest cached date:
 
 ```bash
-python Jinglin_Model_submission1.py --as-of 20260430 --out submissions/week1.csv
-python validate_submission.py submissions/week1.csv
-
-python Jinglin_model_submission2.py --as-of 20260508 --out submissions/week2.csv
-python validate_submission.py submissions/week2.csv
+python Jinglin_model.py --as-of 20260508 --out submissions/week1.csv
 ```
 
 If needed, update the local snapshot first with `python download_data.py --update --end 20260510`. This changes local data; preserve the original snapshot before doing so. The submission scripts expose inherited CV switches but do not run CV.
@@ -100,13 +91,3 @@ python score_submission.py submissions/week2.csv --start 20260511 --end 20260515
 ```
 
 Scoring is separate from the historical evaluation diagnostics. Validate against an existing `data/constituents.csv`: the validator skips universe membership checks when that file is missing.
-
-## Reproducibility and attribution
-
-- The supplied files do not include the original submitted portfolios, final report, or recorded scores.
-- The original reproduction note reports that submission 1 lacked a fixed seed in one component. The current submission scripts use seed `114514`; historical weights cannot be claimed to reproduce exactly.
-- The evaluation scripts still have XGBoost components without explicit seeds. Dataset revisions, package versions, and parallel execution can also affect reproduction.
-- Course starter code and personal extensions are distinguished in [provenance](docs/provenance.md).
-- The original [competition instructions](docs/competition-original.md) and [reproduction note](docs/reproduction-original.md) are preserved for context; their commands and claims may be stale.
-
-See [publishing notes](docs/publishing.md) for uploading this project to a personal repository.
