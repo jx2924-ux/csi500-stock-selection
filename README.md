@@ -87,7 +87,7 @@ If needed, update the local snapshot first with `python download_data.py --updat
 For realized-return scoring, the local data must also cover the evaluation window and its entry price:
 
 ```bash
-python score_submission.py submissions/week2.csv --start 20260511 --end 20260515
+python score_submission.py submissions/week1.csv --start 20260511 --end 20260515
 ```
 
 Scoring is separate from the historical evaluation diagnostics. Validate against an existing `data/constituents.csv`: the validator skips universe membership checks when that file is missing.
