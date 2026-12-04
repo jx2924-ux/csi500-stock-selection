@@ -29,12 +29,10 @@ Built on the [NYUSH-ML competition starter repository](https://github.com/NYUSH-
 
 | Path | Purpose |
 | --- | --- |
-| `Model_building.py` | Main historical evaluation: walk-forward validation, held-out test, and XGBoost comparison |
 | `Jinglin_model.py` | Portfolio-generation implementation |
 | `features.py` | Shared technical features and forward-return target |
 | `download_data.py` | Course utility for downloading data via AKShare |
 | `score_submission.py` | Course utility for realized returns over a specified window |
-| `docs/` | Methodology, provenance, original course instructions, and publishing notes |
 
 The original script names are retained so existing references remain usable. Run commands from the repository root.
 
